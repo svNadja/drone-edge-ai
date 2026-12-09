@@ -1,0 +1,9 @@
+services:
+  label-studio:
+    image: heartexlabs/label-studio:latest
+    container_name: label-studio
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mydata:/label-studio/data
+    restart: unless-stopped

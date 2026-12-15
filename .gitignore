@@ -4,3 +4,7 @@ data/mydata/
 /data/datasets/dota128.yaml
 /data/data.zip
 /models/yolo/runs/
+/src/training/runs/
+/src/training/.ipynb_checkpoints/
+/mydata/
+/.claude/

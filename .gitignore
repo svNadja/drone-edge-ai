@@ -1,5 +1,6 @@
 .idea/
 docs/
-/mydata/
+data/mydata/
 /data/datasets/dota128.yaml
 /data/data.zip
+/models/yolo/runs/

@@ -50,3 +50,5 @@ ipykernel~=7.4.0
 tornado~=6.6.2
 platformdirs~=4.14.9
 defusedxml~=0.7.1
+albumentations~=2.0.8
+pydantic~=2.14.4

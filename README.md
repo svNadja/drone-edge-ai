@@ -19,12 +19,16 @@ In PyCharm / Jupyter den Interpreter `venv` auswählen.
 ```
 drone-edge-ai/
 ├── data/
-│   ├── data.zip            # gelabelte Daten aus Label Studio
-│   └── datasets/           # entpackte + vorbereitete Daten
+│   ├── archives/           # nur ZIPs: raw_photos.zip, labeled_export.zip
+│   ├── raw/fotos/          # Originalfotos (aus raw_photos.zip)
+│   ├── augmented/          # erzeugte Bilder (generate_data.ipynb), noch ohne Labels
+│   ├── labeled/            # Label-Studio-Export: images/, labels/, classes.txt
+│   └── yolo_dataset/       # train/ + val/ + data.yaml (prepare_data.ipynb)
 ├── mydata/                 # Label Studio Daten (Docker Volume)
 ├── models/yolo/            # YOLO Modelle (z.B. yolo11s.pt) und runs
 ├── src/training/
 │   ├── Ablauf.ipynb        # Übersicht über den Ablauf
+│   ├── paths.py            # zentrale Pfade (von allen Notebooks importiert)
 │   ├── generate_data.ipynb # mehr Daten erzeugen (Augmentation)
 │   ├── prepare_data.ipynb  # 80/20 Split + data.yaml
 │   └── train_model.ipynb   # YOLO Training
@@ -41,16 +45,17 @@ drone-edge-ai/
 2. Im Browser öffnen: http://localhost:8080
 3. Bilder hochladen und labeln (Bounding Boxes).
 4. Export im Format **YOLO** als ZIP herunterladen.
-5. ZIP als `data/data.zip` speichern.
+5. ZIP als `data/archives/labeled_export.zip` speichern.
 
 ## 4. Dataset
 
 **a) Mehr Daten erzeugen** -> `generate_data.ipynb`
+- Liest `data/raw/fotos/` (aus `raw_photos.zip`), schreibt nach `data/augmented/`.
 - Bilder werden verändert (Rauschen, Helligkeit, Drehung), damit das Dataset größer wird.
 
 **b) Daten vorbereiten** -> `prepare_data.ipynb`
-- `data.zip` entpacken
-- zufällig 80 % Training / 20 % Test aufteilen
+- `labeled_export.zip` nach `data/labeled/` entpacken
+- zufällig 80 % Training / 20 % Validierung nach `data/yolo_dataset/` aufteilen
 - `data.yaml` erstellen (Pfade + Klassennamen)
 
 ## 5. Train Model

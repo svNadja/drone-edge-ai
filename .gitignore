@@ -1,8 +1,11 @@
 .idea/
 docs/
 data/mydata/
-/data/datasets/dota128.yaml
-/data/data.zip
+/data/archives/
+/data/raw/
+/data/augmented/
+/data/labeled/
+/data/yolo_dataset/
 /models/yolo/runs/
 /src/training/runs/
 /src/training/.ipynb_checkpoints/
